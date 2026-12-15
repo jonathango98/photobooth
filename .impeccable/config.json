@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "public/superadmin.html"
+        ],
+        "createdAt": "2026-12-15T16:34:15.979Z",
+        "reason": "Claude: #preview-img is the lightbox, src set at runtime by panel-common.js"
+      }
+    ]
+  }
+}

@@ -53,7 +53,7 @@
         font-size: 13px;
       }
       .login-box input::placeholder {
-        color: rgba(247, 242, 213, 0.35);
+        color: rgba(247, 242, 213, 0.55);
       }
       .login-box button {
         width: 100%;
@@ -139,7 +139,7 @@
         padding: 8px 16px;
         font-size: 11px;
         text-transform: uppercase;
-        color: rgba(247, 242, 213, 0.4);
+        color: rgba(247, 242, 213, 0.55);
         letter-spacing: 0.12em;
       }
       #tree-container {
@@ -170,7 +170,7 @@
         width: 16px;
         text-align: center;
         font-size: 10px;
-        color: rgba(247, 242, 213, 0.35);
+        color: rgba(247, 242, 213, 0.55);
         flex-shrink: 0;
       }
       .tree-node-label .folder-icon {
@@ -184,7 +184,7 @@
       }
       .tree-node-label .file-count {
         font-size: 11px;
-        color: rgba(247, 242, 213, 0.35);
+        color: rgba(247, 242, 213, 0.55);
         flex-shrink: 0;
       }
       .tree-node-label .delete-folder-btn {
@@ -261,7 +261,7 @@
       }
       .photo-count {
         font-size: 12px;
-        color: rgba(247, 242, 213, 0.4);
+        color: rgba(247, 242, 213, 0.55);
         margin-left: auto;
       }
 
@@ -362,7 +362,7 @@
       }
 
       #empty-msg {
-        color: rgba(247, 242, 213, 0.35);
+        color: rgba(247, 242, 213, 0.55);
         font-size: 13px;
         padding: 60px 40px;
         text-align: center;
@@ -545,7 +545,7 @@
       .form-section-title {
         font-size: 11px;
         text-transform: uppercase;
-        color: rgba(247, 242, 213, 0.4);
+        color: rgba(247, 242, 213, 0.55);
         letter-spacing: 0.12em;
         margin: 16px 0 8px;
         border-top: 1px solid rgba(247, 242, 213, 0.08);
@@ -564,6 +564,7 @@
       .form-row input[type='number'],
       .form-row input[type='url'],
       .form-row input[type='password'],
+      .form-row select,
       .form-row textarea {
         width: 100%;
         padding: 8px;
@@ -585,7 +586,7 @@
       }
       .form-row input::placeholder,
       .form-row textarea::placeholder {
-        color: rgba(247, 242, 213, 0.3);
+        color: rgba(247, 242, 213, 0.55);
       }
       .form-row .checkbox-label {
         display: flex;
@@ -785,7 +786,7 @@
         font-size: 11px;
         text-transform: uppercase;
         letter-spacing: 0.12em;
-        color: rgba(247, 242, 213, 0.45);
+        color: rgba(247, 242, 213, 0.55);
         padding-bottom: 6px;
         border-bottom: 1px solid rgba(247, 242, 213, 0.1);
       }
@@ -850,7 +851,7 @@
       }
       .event-card-meta {
         font-size: 11px;
-        color: rgba(247, 242, 213, 0.4);
+        color: rgba(247, 242, 213, 0.55);
         margin-bottom: 12px;
       }
       .event-card-footer {
@@ -1008,7 +1009,7 @@
         color: #f7f2d5;
       }
       #move-dest-input::placeholder {
-        color: rgba(247, 242, 213, 0.3);
+        color: rgba(247, 242, 213, 0.55);
       }
       #move-modal-actions {
         display: flex;
@@ -1291,7 +1292,7 @@
     <div id="move-modal-overlay">
       <div id="move-modal-box">
         <h3>Move / Rename File</h3>
-        <p style="color: #555; font-size: 13px; margin-bottom: 8px">
+        <p style="color: #888; font-size: 13px; margin-bottom: 8px">
           Enter the new S3 path for the file:
         </p>
         <input type="text" id="move-dest-input" placeholder="eventId/folder/filename.jpg" />
@@ -1330,7 +1331,7 @@
               style="
                 margin-top: 6px;
                 font-size: 11px;
-                color: rgba(247, 242, 213, 0.45);
+                color: rgba(247, 242, 213, 0.55);
                 word-break: break-all;
               "
             ></div>
@@ -1375,7 +1376,16 @@
               <label for="ef-total-shots">Total Shots</label>
               <input type="number" id="ef-total-shots" value="3" min="1" max="10" />
             </div>
-            <div class="form-row" style="margin-bottom: 0"></div>
+            <div class="form-row">
+              <label for="ef-layout">Layout</label>
+              <select id="ef-layout">
+                <option value="">Custom</option>
+                <option value="1">1 photo</option>
+                <option value="2">2 photos</option>
+                <option value="3">3 photos</option>
+                <option value="4">4 photos</option>
+              </select>
+            </div>
             <div class="form-row">
               <label for="ef-photo-width">Photo Width (px)</label>
               <input type="number" id="ef-photo-width" value="880" min="1" />

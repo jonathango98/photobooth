@@ -1321,6 +1321,50 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Refresh slot warnings whenever Total Shots changes
   document.getElementById('ef-total-shots').addEventListener('input', refreshSlotWarnings);
 
+  // Geometry matches LAYOUTS in booth-tools/make_canva_starters.py (the Canva starter frames).
+  const LAYOUT_PRESETS = {
+    1: { width: 1600, height: 1200, photo: [1400, 788], slots: [[100, 100]] },
+    2: { width: 1080, height: 1920, photo: [877, 495], slots: [[109, 208], [109, 793]] },
+    3: { width: 1080, height: 1920, photo: [880, 495], slots: [[100, 100], [100, 639], [100, 1178]] },
+    4: {
+      width: 1600,
+      height: 1200,
+      photo: [688, 388],
+      slots: [[100, 100], [812, 100], [100, 512], [812, 512]],
+    },
+  };
+
+  // Applies the preset geometry to every template, keeping each template's file.
+  document.getElementById('ef-layout').addEventListener('change', (e) => {
+    const p = LAYOUT_PRESETS[e.target.value];
+    if (!p) return;
+    const textarea = document.getElementById('ef-templates');
+    let current;
+    if (templatesEditMode === 'json') {
+      try {
+        current = JSON.parse(textarea.value);
+      } catch {
+        alert('JSON is not valid — fix it before applying a layout.');
+        e.target.value = '';
+        return;
+      }
+    } else {
+      current = readTemplateCards().templates;
+    }
+    if (!Array.isArray(current) || !current.length) current = [{ file: '' }];
+    const next = current.map((t) => ({
+      ...t,
+      width: p.width,
+      height: p.height,
+      slots: p.slots.map(([x, y]) => ({ x, y })),
+    }));
+    document.getElementById('ef-total-shots').value = p.slots.length;
+    document.getElementById('ef-photo-width').value = p.photo[0];
+    document.getElementById('ef-photo-height').value = p.photo[1];
+    if (templatesEditMode === 'json') textarea.value = JSON.stringify(next, null, 2);
+    else renderTemplateCards(next);
+  });
+
   // -------------------------
 
   const BOOTH_ORIGIN = window.location.origin;
@@ -1381,6 +1425,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     sqKey.placeholder = src?.sidequest?.has_key ? 'Key set, leave blank to keep' : '';
 
     // Render template cards; reset to cards mode
+    document.getElementById('ef-layout').value = '';
     templatesEditMode = 'cards';
     jsonToggleBtn.textContent = 'Edit as JSON';
     jsonRow.classList.add('hidden');
