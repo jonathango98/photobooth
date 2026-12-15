@@ -564,6 +564,7 @@
       .form-row input[type='number'],
       .form-row input[type='url'],
       .form-row input[type='password'],
+      .form-row select,
       .form-row textarea {
         width: 100%;
         padding: 8px;
@@ -1375,7 +1376,16 @@
               <label for="ef-total-shots">Total Shots</label>
               <input type="number" id="ef-total-shots" value="3" min="1" max="10" />
             </div>
-            <div class="form-row" style="margin-bottom: 0"></div>
+            <div class="form-row">
+              <label for="ef-layout">Layout</label>
+              <select id="ef-layout">
+                <option value="">Custom</option>
+                <option value="1">1 photo</option>
+                <option value="2">2 photos</option>
+                <option value="3">3 photos</option>
+                <option value="4">4 photos</option>
+              </select>
+            </div>
             <div class="form-row">
               <label for="ef-photo-width">Photo Width (px)</label>
               <input type="number" id="ef-photo-width" value="880" min="1" />
