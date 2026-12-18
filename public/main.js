@@ -3,7 +3,7 @@
 // ---------------------------
 let CONFIG = null;
 // Digital zoom on the capture crop (iPad front cameras are ultra-wide); kept per kiosk.
-const ZOOM_LEVELS = [1, 1.25, 1.5];
+const ZOOM_LEVELS = [1, 1.25, 1.5, 2, 3];
 let cameraZoom = ZOOM_LEVELS.includes(Number(localStorage.getItem('cameraZoom')))
   ? Number(localStorage.getItem('cameraZoom'))
   : 1;

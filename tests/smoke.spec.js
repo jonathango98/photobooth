@@ -370,7 +370,8 @@ test('zoom button cycles crop zoom and persists it', async ({ page }) => {
   await expect(page.locator('#zoom-btn')).toHaveText('1.25x');
   await expect(page.locator('#idle-screen')).toHaveClass(/\bactive\b/); // tap didn't start a session
 
-  await page.locator('#zoom-btn').click();
-  await page.locator('#zoom-btn').click();
-  await expect(page.locator('#zoom-btn')).toHaveText('1x'); // wraps around
+  for (const label of ['1.5x', '2x', '3x', '1x']) {
+    await page.locator('#zoom-btn').click();
+    await expect(page.locator('#zoom-btn')).toHaveText(label); // last step wraps around
+  }
 });
