@@ -369,6 +369,12 @@ button:focus-visible {
   height: 22px;
 }
 
+.zoom-btn {
+  left: calc(var(--corner-inset) + 56px);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* Offline upload queue depth badge (top-right of the camera) */
 .queue-badge {
   position: absolute;

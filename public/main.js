@@ -2,6 +2,11 @@
 // Global config & state
 // ---------------------------
 let CONFIG = null;
+// Digital zoom on the capture crop (iPad front cameras are ultra-wide); kept per kiosk.
+const ZOOM_LEVELS = [1, 1.25, 1.5];
+let cameraZoom = ZOOM_LEVELS.includes(Number(localStorage.getItem('cameraZoom')))
+  ? Number(localStorage.getItem('cameraZoom'))
+  : 1;
 
 // Elements
 const idleScreen = document.getElementById('idle-screen');
@@ -748,21 +753,19 @@ function computeCaptureCrop(vw, vh) {
     targetAspect = vw / vh; // fall back to full frame before CONFIG loads
   }
   const videoAspect = vw / vh;
-  let sx, sy, sw, sh;
+  let sw, sh;
   if (videoAspect > targetAspect) {
     // Video is wider than target — crop left/right
     sh = vh;
     sw = sh * targetAspect;
-    sx = (vw - sw) / 2;
-    sy = 0;
   } else {
     // Video is taller than target — crop top/bottom
     sw = vw;
     sh = sw / targetAspect;
-    sx = 0;
-    sy = (vh - sh) / 2;
   }
-  return { sx, sy, sw, sh };
+  sw /= cameraZoom;
+  sh /= cameraZoom;
+  return { sx: (vw - sw) / 2, sy: (vh - sh) / 2, sw, sh };
 }
 
 // ---------------------------
@@ -1865,6 +1868,16 @@ function attachEventListeners() {
       e.stopPropagation();
       showInstructions();
     });
+
+  const zoomBtn = document.getElementById('zoom-btn');
+  zoomBtn.textContent = `${cameraZoom}x`;
+  zoomBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    cameraZoom = ZOOM_LEVELS[(ZOOM_LEVELS.indexOf(cameraZoom) + 1) % ZOOM_LEVELS.length];
+    localStorage.setItem('cameraZoom', cameraZoom);
+    zoomBtn.textContent = `${cameraZoom}x`;
+    sizeCameraCanvas();
+  });
 
   if (instructionCloseBtn)
     instructionCloseBtn.addEventListener('click', (e) => {

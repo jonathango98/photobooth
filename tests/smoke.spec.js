@@ -342,3 +342,35 @@ test('session IDs are 22-char CSPRNG base62', async ({ page }) => {
   // Short base62 ID keeps the QR URL small enough for a 33×33 grid
   expect(sessionId).toMatch(/^[0-9A-Za-z]{22}$/);
 });
+
+test('zoom button cycles crop zoom and persists it', async ({ page }) => {
+  const dismissInstructions = async () => {
+    await page.waitForFunction(() =>
+      document.querySelector('#instruction-overlay')?.classList.contains('visible')
+    );
+    await page.click('#instruction-close-btn');
+  };
+  await setupKioskMocks(page);
+  await page.goto('/?event=test-event');
+  await fixHiddenAttribute(page);
+  await dismissInstructions();
+
+  const zoomBtn = page.locator('#zoom-btn');
+  await expect(zoomBtn).toHaveText('1x');
+  const full = await page.evaluate(() => computeCaptureCrop(1920, 1080));
+
+  await zoomBtn.click();
+  await expect(zoomBtn).toHaveText('1.25x');
+  const zoomed = await page.evaluate(() => computeCaptureCrop(1920, 1080));
+  expect(zoomed.sw).toBeCloseTo(full.sw / 1.25);
+  expect(zoomed.sx + zoomed.sw / 2).toBeCloseTo(960); // stays centered
+
+  await page.reload();
+  await dismissInstructions();
+  await expect(page.locator('#zoom-btn')).toHaveText('1.25x');
+  await expect(page.locator('#idle-screen')).toHaveClass(/\bactive\b/); // tap didn't start a session
+
+  await page.locator('#zoom-btn').click();
+  await page.locator('#zoom-btn').click();
+  await expect(page.locator('#zoom-btn')).toHaveText('1x'); // wraps around
+});
