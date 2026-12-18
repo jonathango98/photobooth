@@ -1324,6 +1324,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Geometry matches LAYOUTS in booth-tools/make_canva_starters.py (the Canva starter frames).
   const LAYOUT_PRESETS = {
     1: { width: 1600, height: 1200, photo: [1400, 788], slots: [[100, 100]] },
+    '1v': { width: 1080, height: 1920, photo: [880, 1173], slots: [[100, 100]] },
     2: { width: 1080, height: 1920, photo: [877, 495], slots: [[109, 208], [109, 793]] },
     3: { width: 1080, height: 1920, photo: [880, 495], slots: [[100, 100], [100, 639], [100, 1178]] },
     4: {

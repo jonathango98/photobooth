@@ -35,6 +35,14 @@ test('superadmin: layout preset fills capture and template geometry, keeps file'
   await page.locator('#ef-layout').scrollIntoViewIfNeeded();
   await page.screenshot({ path: process.env.SHOT || 'test-results/layout.png' });
 
+  await page.selectOption('#ef-layout', '1v');
+  await expect(page.locator('#ef-total-shots')).toHaveValue('1');
+  await expect(page.locator('#ef-photo-width')).toHaveValue('880');
+  await expect(page.locator('#ef-photo-height')).toHaveValue('1173');
+  await expect(page.locator('.tpl-width')).toHaveValue('1080');
+  await expect(page.locator('.tpl-height')).toHaveValue('1920');
+  await expect(page.locator('.tpl-slot-row')).toHaveCount(1);
+
   // JSON mode gets the same geometry
   await page.click('#ef-templates-json-toggle');
   await page.selectOption('#ef-layout', '2');
